@@ -4,7 +4,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101B35"
+    android:background="#212553"
     android:fillViewport="true">
 
     <LinearLayout
@@ -14,31 +14,6 @@
         android:padding="20dp">
 
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:paddingBottom="25dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:text="SunTime"
-                android:textColor="#FFFFFF"
-                android:textSize="26sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Sprawdź czas słońca"
-            android:textColor="#CBD5E1"
-            android:textSize="15sp" />
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -46,6 +21,7 @@
             android:textColor="#FFFFFF"
             android:textSize="26sp"
             android:textStyle="bold"
+            android:textAlignment="center"
             android:layout_marginBottom="25dp" />
 
         <TextView
@@ -56,13 +32,13 @@
             android:textSize="14sp" />
 
         <EditText
-            android:id="@+id/cityInput"
+            android:id="@+id/wybierzMiasto"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="np. Bydgoszcz"
             android:padding="12dp"
             android:layout_marginTop="7dp"
-            android:backgroundTint="#FBBF24"
+            android:backgroundTint="#D01600"
             android:textColor="#FFFFFF"
             android:textColorHint="#94A3B8"
             android:inputType="textCapWords" />
@@ -76,10 +52,11 @@
             android:layout_marginTop="15dp" />
 
         <Spinner
-            android:id="@+id/countrySpinner"
+            android:id="@+id/wybierzKraj"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:backgroundTint="#FBBF24" />
+            android:backgroundTint="#D01600"
+            />
 
         <TextView
             android:layout_width="wrap_content"
@@ -90,38 +67,26 @@
             android:layout_marginTop="15dp" />
 
         <Button
-            android:id="@+id/dateButton"
+            android:id="@+id/przyciskData"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="Wybierz datę"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#334967"
+            android:textStyle="bold"
+            android:backgroundTint="#0B8BCA"
             android:layout_marginTop="7dp" />
 
 
         <Button
-            android:id="@+id/searchButton"
+            android:id="@+id/przyciskSprawdz"
             android:layout_width="match_parent"
             android:layout_height="58dp"
-            android:text="SPRAWDŹ GODZINY ☀"
-            android:textColor="#172033"
+            android:text="SPRAWDŹ GODZINY"
+            android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:textSize="15sp"
-            android:backgroundTint="#FBBF24"
+            android:backgroundTint="#0B8BCA"
             android:layout_marginTop="22dp" />
-
-
-
-        <TextView
-            android:id="@+id/statusText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Wybierz lokalizację i datę"
-            android:textColor="#94A3B8"
-            android:textSize="13sp"
-            android:gravity="center"
-            android:layout_marginTop="15dp" />
-
 
 
         <LinearLayout
@@ -129,7 +94,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="23dp"
-            android:background="#D99437"
+            android:background="#F4BF0D"
             android:layout_marginTop="25dp">
 
 
@@ -142,7 +107,7 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/sunriseText"
+                android:id="@+id/wschodSlonca"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="07:00"
@@ -159,7 +124,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="23dp"
-            android:background="#C96C55"
+            android:background="#D01600"
             android:layout_marginTop="15dp">
 
             <TextView
@@ -171,7 +136,7 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/sunsetText"
+                android:id="@+id/zachodSlonca"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="16:00"
@@ -195,18 +160,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="DŁUGOŚĆ DNIA"
-                android:textColor="#FBBF24"
+                android:textColor="#FFC609"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/dayLengthText"
+                android:id="@+id/dlugoscDnia"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="09 godz. 00 min"
+                android:text="9 godz. 00 min"
                 android:textColor="#FFFFFF"
                 android:textSize="25sp"
-                android:textStyle="bold"
                 android:layout_marginTop="10dp" />
 
         </LinearLayout>
@@ -224,12 +188,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="LOKALIZACJA"
-                android:textColor="#FBBF24"
+                android:textColor="#FFC609"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/locationText"
+                android:id="@+id/lokalizacja"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Bydgoszcz, Polska"
