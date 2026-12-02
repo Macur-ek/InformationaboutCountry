@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#101B35"
@@ -231,7 +232,7 @@
                 android:id="@+id/locationText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Warszawa, Polska"
+                android:text="Bydgoszcz, Polska"
                 android:textColor="#FFFFFF"
                 android:textSize="19sp"
                 android:layout_marginTop="10dp" />
