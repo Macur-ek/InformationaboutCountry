@@ -33,24 +33,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
-
-    // ===== ID Z TWOJEGO XML =====
-
     private EditText wybierzMiasto;
     private Spinner wybierzKraj;
     private Button przyciskData;
     private Button przyciskSprawdz;
-
     private TextView wschodSlonca;
     private TextView zachodSlonca;
     private TextView dlugoscDnia;
     private TextView lokalizacja;
-
-    // ===== DATA =====
-
     private String wybranaData;
-
-    // ===== THREADING =====
 
     private final ExecutorService executor =
             Executors.newSingleThreadExecutor();
@@ -112,11 +103,7 @@ public class MainActivity extends AppCompatActivity {
         dlugoscDnia = findViewById(R.id.dlugoscDnia);
         lokalizacja = findViewById(R.id.lokalizacja);
 
-        // ===== USTAWIENIE KRAJÓW =====
-
         ustawKraje();
-
-        // ===== USTAWIENIE DOMYŚLNEJ DATY =====
 
         Calendar calendar = Calendar.getInstance();
 
@@ -132,22 +119,15 @@ public class MainActivity extends AppCompatActivity {
                 formatujDate(wybranaData)
         );
 
-        // ===== WYBÓR DATY =====
-
         przyciskData.setOnClickListener(v ->
                 pokazDatePicker()
         );
-
-        // ===== SPRAWDZANIE =====
 
         przyciskSprawdz.setOnClickListener(v ->
                 sprawdzWschodIZachod()
         );
     }
 
-    /**
-     * Ustawia listę krajów w Spinnerze.
-     */
     private void ustawKraje() {
 
         ArrayAdapter<String> adapter =
@@ -164,9 +144,6 @@ public class MainActivity extends AppCompatActivity {
         wybierzKraj.setAdapter(adapter);
     }
 
-    /**
-     * Otwiera wybór daty.
-     */
     private void pokazDatePicker() {
 
         Calendar calendar = Calendar.getInstance();
@@ -198,19 +175,6 @@ public class MainActivity extends AppCompatActivity {
         datePickerDialog.show();
     }
 
-    /**
-     * Główna funkcja:
-     *
-     * miasto + kraj
-     *        ↓
-     * Geocoding API
-     *        ↓
-     * latitude + longitude
-     *        ↓
-     * Sunrise/Sunset API
-     *        ↓
-     * wynik w TextView
-     */
     private void sprawdzWschodIZachod() {
 
         String miasto =
@@ -241,8 +205,6 @@ public class MainActivity extends AppCompatActivity {
 
             try {
 
-                // 1. Szukamy miasta
-
                 LocationData location =
                         znajdzMiasto(
                                 miasto,
@@ -269,16 +231,12 @@ public class MainActivity extends AppCompatActivity {
                     return;
                 }
 
-                // 2. Pobieramy wschód i zachód słońca
-
                 SunData sunData =
                         pobierzSlonce(
                                 location.latitude,
                                 location.longitude,
                                 wybranaData
                         );
-
-                // 3. Aktualizujemy UI
 
                 mainHandler.post(() -> {
 
@@ -325,11 +283,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
     }
-
-    /**
-     * Pobiera współrzędne miasta
-     * z Open-Meteo Geocoding API.
-     */
     private LocationData znajdzMiasto(
             String miasto,
             String kodKraju
@@ -360,9 +313,6 @@ public class MainActivity extends AppCompatActivity {
             return null;
         }
 
-        /*
-         * Szukamy wyniku w wybranym kraju.
-         */
         for (int i = 0;
              i < results.length();
              i++) {
@@ -406,10 +356,6 @@ public class MainActivity extends AppCompatActivity {
         return null;
     }
 
-    /**
-     * Pobiera sunrise i sunset
-     * dla konkretnej daty.
-     */
     private SunData pobierzSlonce(
             double latitude,
             double longitude,
@@ -453,9 +399,6 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    /**
-     * Wykonuje żądanie GET.
-     */
     private JSONObject wykonajGET(
             String urlString
     ) throws Exception {
@@ -533,15 +476,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Например:
-     *
-     * 2026-12-02T07:35
-     *
-     * превращается в:
-     *
-     * 07:35
-     */
     private String wyciagnijGodzine(
             String dateTime
     ) {
@@ -558,9 +492,6 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    /**
-     * Считает продолжительность дня.
-     */
     private String obliczDlugoscDnia(
             String wschod,
             String zachod
@@ -615,11 +546,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * 2026-12-02
-     * ↓
-     * 02.12.2026
-     */
     private String formatujDate(
             String data
     ) {
@@ -661,9 +587,6 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    /**
-     * Dane lokalizacji.
-     */
     private static class LocationData {
 
         String name;
@@ -687,9 +610,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Dane wschodu i zachodu.
-     */
     private static class SunData {
 
         String wschod;
