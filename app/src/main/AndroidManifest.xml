@@ -13,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.InformationAboutCountry">
         <activity
-            android:name=".API"
+            android:name=".CountryApi"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
